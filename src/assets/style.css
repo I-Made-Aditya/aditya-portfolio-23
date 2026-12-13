@@ -1,0 +1,215 @@
+:root {
+  --bg: #121214;
+  --panel-border: #222226;
+  --text: #f4f4f5;
+  --muted: #7c7c86;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter Variable', system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+.page {
+  position: relative;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 56px 16px 40px;
+}
+
+.muted { color: var(--muted); }
+
+/* ---------- Hero ---------- */
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+  margin-bottom: 40px;
+}
+.hero h1 { font-size: 2rem; font-weight: 600; letter-spacing: -0.02em; }
+.hero p {
+  color: #63636d;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  max-width: 420px;
+  margin: 16px 0 0;
+}
+.dash { font-weight: 400; }
+.avatar { border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+
+/* ---------- Kotak section ---------- */
+.section-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  padding: 18px 8px 8px;
+}
+.section-card.tall { height: 290px; }
+.section-label {
+  position: absolute;
+  top: -10px;
+  left: 22px;
+  margin: 0;
+  padding: 2px 16px;
+  background: var(--bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.2rem;
+}
+.section-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #2c2c31 transparent;
+}
+
+/* ---------- Baris yang bisa diklik ---------- */
+.row-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 12px;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s;
+}
+button.row-button:hover, a.row-button:hover { background: #1a1a1d; border-color: #2c2c31; color: inherit; }
+.row-title { flex: 1; min-width: 0; font-weight: 600; font-size: 0.9rem; }
+.row-button time { font-size: 0.75rem; white-space: nowrap; }
+.post-row { border-color: var(--panel-border); margin-bottom: 8px; min-height: 43px; }
+
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline li { position: relative; }
+.timeline li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 20px;
+  bottom: -6px;
+  height: 12px;
+  border-left: 1px solid #34343a;
+}
+.journey-row { padding: 6px; }
+.journey-row .row-title { font-size: 0.75rem; }
+.icon-box {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.feature-row { gap: 20px; padding: 16px; }
+.feature-row > i { font-size: 1.25rem; }
+.status {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 1px 10px;
+  border: 1px solid #2c2c31;
+  border-radius: 999px;
+  font-size: 0.7rem;
+}
+.contact-row { padding: 6px 12px; }
+.contact-row .row-title { flex: 0 0 70px; }
+.contact-row small { min-width: 0; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 28px;
+}
+.social {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  color: #a1a1aa;
+}
+.social:hover { color: #fff; border-color: #3f3f46; }
+
+/* ---------- Popup ---------- */
+.modal-window {
+  width: min(680px, calc(100vw - 32px));
+  max-height: 85vh;
+  padding: 0;
+  overflow: hidden;
+  background: #17171a;
+  color: var(--text);
+  border: 1px solid #2c2c31;
+  border-radius: 14px;
+}
+.modal-window[open] { display: flex; flex-direction: column; animation: pop 0.2s ease-out; }
+.modal-window::backdrop { background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(3px); }
+.modal-inner { display: flex; flex-direction: column; min-height: 0; }
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 24px 14px;
+  border-bottom: 1px solid #2c2c31;
+}
+.modal-head h3 { font-size: 1.2rem; font-weight: 600; margin: 0 0 4px; }
+.modal-content-area { padding: 20px 24px; overflow-y: auto; }
+@keyframes pop { from { opacity: 0; transform: translateY(10px); } }
+
+.markdown h1, .markdown h2, .markdown h3 { font-size: 1.1rem; font-weight: 600; margin: 20px 0 10px; }
+.markdown img { max-width: 100%; border-radius: 8px; }
+.markdown pre { background: #0d0d0f; border: 1px solid #2c2c31; border-radius: 8px; padding: 12px; }
+.markdown blockquote { border-left: 3px solid #3f3f46; padding-left: 12px; color: #a1a1aa; }
+.markdown table { display: block; overflow-x: auto; }
+.markdown td, .markdown th { border: 1px solid #2c2c31; padding: 4px 10px; }
+
+/* ---------- Garis meteor di background ---------- */
+.meteors { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+.meteors span {
+  position: absolute;
+  width: 70px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #71717a);
+  opacity: 0;
+  animation: meteor 7s linear infinite;
+}
+.meteors span:nth-child(1) { top: 4%; left: 12%; }
+.meteors span:nth-child(2) { top: 8%; left: 55%; animation-delay: 2s; }
+.meteors span:nth-child(3) { top: 30%; left: 80%; animation-delay: 4s; }
+.meteors span:nth-child(4) { top: 55%; left: 5%; animation-delay: 1s; }
+.meteors span:nth-child(5) { top: 65%; left: 70%; animation-delay: 5.5s; }
+@keyframes meteor {
+  0% { transform: translate(0, 0) rotate(35deg); opacity: 0; }
+  5% { opacity: 0.6; }
+  25%, 100% { transform: translate(245px, 172px) rotate(35deg); opacity: 0; }
+}
+
+/* ---------- HP ---------- */
+@media (max-width: 767px) {
+  .page { padding-top: 32px; }
+  .hero { flex-direction: column-reverse; align-items: flex-start; gap: 20px; }
+  .hero h1 { font-size: 1.6rem; }
+  .hero p { font-size: 1.1rem; }
+  .section-card.tall { height: auto; max-height: 360px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meteors { display: none; }
+  .modal-window[open] { animation: none; }
+}
